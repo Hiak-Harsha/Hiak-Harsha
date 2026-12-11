@@ -26,15 +26,15 @@
 <summary><code>+ more builds (click to expand)</code></summary>
 
 <!-- REPOS_START -->
-- [`Universal-Device-Manager`](https://github.com/Hiak-Harsha/Universal-Device-Manager) — `Python` repository
 - [`gsoc-navigator-os`](https://github.com/Hiak-Harsha/gsoc-navigator-os) — GSoC Navigator OS - An Intelligent Open-Source & GSoC Preparation Platform
+- [`gitam-portal-assistant`](https://github.com/Hiak-Harsha/gitam-portal-assistant) — Terminal CLI controller, popup-killer, and customizer for GITAM GStudent Portal
+- [`Universal-Device-Manager`](https://github.com/Hiak-Harsha/Universal-Device-Manager) — `Python` repository
 - [`Start---Up-Market-Research-Analysis`](https://github.com/Hiak-Harsha/Start---Up-Market-Research-Analysis) — startup funding & market research analysis
 - [`Workspace-Navigator`](https://github.com/Hiak-Harsha/Workspace-Navigator) — multi-project workspace navigation utility
 - [`Cli-Setup`](https://github.com/Hiak-Harsha/Cli-Setup) — automated CLI environment setup tool
 - [`win-touchpad-fix`](https://github.com/Hiak-Harsha/win-touchpad-fix) — Universal Windows I2C HID Touchpad & Code 10 Fix for Lenovo, Dell, HP, Asus, and Acer laptops
 - [`SessionVault`](https://github.com/Hiak-Harsha/SessionVault) — Full-laptop workspace & application preservation system with crash guard and zero-click startup recovery for Windows
 - [`omnipolish`](https://github.com/Hiak-Harsha/omnipolish) — Python workflow & polish utilities
-- [`gitam-portal-assistant`](https://github.com/Hiak-Harsha/gitam-portal-assistant) — Terminal CLI controller, popup-killer, and customizer for GITAM GStudent Portal
 - [`Sahaaya`](https://github.com/Hiak-Harsha/Sahaaya) — Kotlin mobile application
 - [`Movie-Recommendation`](https://github.com/Hiak-Harsha/Movie-Recommendation) — movie recommendation engine in Python
 - [`Table-Tennis-Academy`](https://github.com/Hiak-Harsha/Table-Tennis-Academy) — multi-role academy management & Zod-validated billing platform
