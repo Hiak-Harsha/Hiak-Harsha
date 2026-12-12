@@ -26,6 +26,7 @@
 <summary><code>+ more builds (click to expand)</code></summary>
 
 <!-- REPOS_START -->
+- [`Formpulse-AI`](https://github.com/Hiak-Harsha/Formpulse-AI) — `TypeScript` repository
 - [`gsoc-navigator-os`](https://github.com/Hiak-Harsha/gsoc-navigator-os) — GSoC Navigator OS - An Intelligent Open-Source & GSoC Preparation Platform
 - [`gitam-portal-assistant`](https://github.com/Hiak-Harsha/gitam-portal-assistant) — Terminal CLI controller, popup-killer, and customizer for GITAM GStudent Portal
 - [`Universal-Device-Manager`](https://github.com/Hiak-Harsha/Universal-Device-Manager) — `Python` repository
