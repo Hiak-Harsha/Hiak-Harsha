@@ -5,6 +5,9 @@ import json
 import os
 from pathlib import Path
 import re
+import sys
+import time
+import urllib.error
 import urllib.request
 
 USERNAME = "Hiak-Harsha"
@@ -162,35 +165,208 @@ def mini_mascot_svg(x: int, y: int) -> str:
   </g>'''
 
 
-def http_get(url: str, accept: str = "application/vnd.github+json") -> str:
+def http_request(
+    url: str,
+    accept: str = "application/vnd.github+json",
+    data: bytes | None = None,
+    retries: int = 3,
+) -> str:
     headers = {"Accept": accept, "User-Agent": f"{USERNAME}-profile-updater"}
     token = os.environ.get("GITHUB_TOKEN")
     if token and "api.github.com" in url:
         headers["Authorization"] = f"Bearer {token}"
-    req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        return resp.read().decode("utf-8")
+    if data is not None:
+        headers["Content-Type"] = "application/json"
+
+    last_err: Exception | None = None
+    for attempt in range(retries):
+        req = urllib.request.Request(url, data=data, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                return resp.read().decode("utf-8")
+        except urllib.error.HTTPError as exc:
+            last_err = exc
+            if exc.code in (403, 429, 500, 502, 503, 504) and attempt < retries - 1:
+                time.sleep(2 ** (attempt + 1))
+                continue
+            raise
+        except (urllib.error.URLError, TimeoutError) as exc:
+            last_err = exc
+            if attempt < retries - 1:
+                time.sleep(2 ** (attempt + 1))
+                continue
+            raise
+    raise RuntimeError(f"Request failed for {url}: {last_err}")
+
+
+def http_get(url: str, accept: str = "application/vnd.github+json") -> str:
+    return http_request(url, accept=accept)
+
+
+def _fetch_graphql_data(token: str) -> dict | None:
+    """Fetch profile telemetry, repos, languages, and calendar in a single GraphQL call."""
+    query = """
+    query($login: String!) {
+      user(login: $login) {
+        repositories(
+          first: 100
+          ownerAffiliations: OWNER
+          privacy: PUBLIC
+          isFork: false
+          orderBy: {field: PUSHED_AT, direction: DESC}
+        ) {
+          totalCount
+          nodes {
+            name
+            url
+            description
+            stargazerCount
+            primaryLanguage { name }
+            languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+              edges {
+                size
+                node { name }
+              }
+            }
+          }
+        }
+        pullRequests(first: 1) { totalCount }
+        issues(first: 1) { totalCount }
+        contributionsCollection {
+          contributionCalendar {
+            totalContributions
+            weeks {
+              contributionDays {
+                date
+                contributionLevel
+              }
+            }
+          }
+        }
+      }
+    }
+    """
+    level_map = {
+        "NONE": 0,
+        "FIRST_QUARTILE": 1,
+        "SECOND_QUARTILE": 2,
+        "THIRD_QUARTILE": 3,
+        "FOURTH_QUARTILE": 4,
+    }
+    payload = json.dumps({"query": query, "variables": {"login": USERNAME}}).encode("utf-8")
+    resp = json.loads(http_request("https://api.github.com/graphql", data=payload))
+    if resp.get("errors"):
+        raise RuntimeError(f"GraphQL errors: {resp['errors']}")
+    user = (resp.get("data") or {}).get("user")
+    if not user:
+        return None
+
+    repo_conn = user["repositories"]
+    owned_public = []
+    lang_weights: dict[str, int] = {}
+    total_stars = 0
+    for node in repo_conn["nodes"]:
+        total_stars += int(node.get("stargazerCount", 0))
+        lang_edges = (node.get("languages") or {}).get("edges") or []
+        for edge in lang_edges:
+            lname = (edge.get("node") or {}).get("name")
+            if lname:
+                lang_weights[lname] = lang_weights.get(lname, 0) + int(edge.get("size", 0))
+        primary = (node.get("primaryLanguage") or {}).get("name")
+        owned_public.append(
+            {
+                "name": node["name"],
+                "html_url": node["url"],
+                "description": node.get("description") or "",
+                "language": primary,
+                "stargazers_count": node.get("stargazerCount", 0),
+            }
+        )
+
+    cal = user["contributionsCollection"]["contributionCalendar"]
+    day_map: dict[str, int] = {}
+    for week in cal["weeks"]:
+        for day in week["contributionDays"]:
+            day_map[day["date"]] = level_map.get(day["contributionLevel"], 0)
+
+    return {
+        "public_repos": int(repo_conn["totalCount"]),
+        "total_stars": total_stars,
+        "total_prs": int(user["pullRequests"]["totalCount"]),
+        "total_issues": int(user["issues"]["totalCount"]),
+        "owned_public": owned_public,
+        "lang_weights": lang_weights,
+        "day_map": day_map,
+        "total_contribs": f"{int(cal['totalContributions']):,}",
+    }
 
 
 def fetch_profile_data() -> dict:
-    user = json.loads(http_get(f"https://api.github.com/users/{USERNAME}"))
-    repos: list[dict] = []
-    page = 1
-    while True:
-        batch = json.loads(
-            http_get(
-                f"https://api.github.com/users/{USERNAME}/repos"
-                f"?type=owner&sort=pushed&direction=desc&per_page=100&page={page}"
-            )
-        )
-        if not batch:
-            break
-        repos.extend(batch)
-        if len(batch) < 100:
-            break
-        page += 1
+    token = os.environ.get("GITHUB_TOKEN")
+    gql = None
+    if token:
+        try:
+            gql = _fetch_graphql_data(token)
+        except Exception as exc:
+            print(f"[warn] GraphQL fetch failed, falling back to REST: {exc}", file=sys.stderr)
 
-    owned_public = [r for r in repos if not r.get("fork") and not r.get("private")]
+    if gql is not None:
+        owned_public = gql["owned_public"]
+        lang_weights = gql["lang_weights"]
+        total_stars = gql["total_stars"]
+        public_repos = gql["public_repos"]
+        day_map = gql["day_map"]
+        total_contribs = gql["total_contribs"]
+        total_prs = gql["total_prs"]
+        total_issues = gql["total_issues"]
+    else:
+        user = json.loads(http_get(f"https://api.github.com/users/{USERNAME}"))
+        repos: list[dict] = []
+        page = 1
+        while True:
+            batch = json.loads(
+                http_get(
+                    f"https://api.github.com/users/{USERNAME}/repos"
+                    f"?type=owner&sort=pushed&direction=desc&per_page=100&page={page}"
+                )
+            )
+            if not batch:
+                break
+            repos.extend(batch)
+            if len(batch) < 100:
+                break
+            page += 1
+
+        owned_public = [r for r in repos if not r.get("fork") and not r.get("private")]
+        public_repos = int(user.get("public_repos", len(owned_public)))
+
+        lang_weights = {}
+        total_stars = 0
+        for r in owned_public:
+            total_stars += int(r.get("stargazers_count", 0))
+            lang = r.get("language")
+            if lang:
+                lang_weights[lang] = lang_weights.get(lang, 0) + max(1, int(r.get("size", 1)))
+
+        contrib_html = http_get(f"https://github.com/users/{USERNAME}/contributions", accept="text/html")
+        raw_days = re.findall(r'data-date="(\d{4}-\d{2}-\d{2})"[^>]*data-level="(\d)"', contrib_html)
+        day_map = {d: int(lvl) for d, lvl in raw_days}
+        total_match = re.search(r"([\d,]+)\s+contributions\s+in\s+the\s+last\s+year", contrib_html)
+        total_contribs = total_match.group(1) if total_match else str(sum(1 for v in day_map.values() if v > 0))
+
+        total_prs = 0
+        total_issues = 0
+        try:
+            pr_res = json.loads(http_get(f"https://api.github.com/search/issues?q=author:{USERNAME}+type:pr"))
+            total_prs = int(pr_res.get("total_count", 0))
+        except Exception as exc:
+            print(f"[warn] PR count fetch failed: {exc}", file=sys.stderr)
+        try:
+            iss_res = json.loads(http_get(f"https://api.github.com/search/issues?q=author:{USERNAME}+type:issue"))
+            total_issues = int(iss_res.get("total_count", 0))
+        except Exception as exc:
+            print(f"[warn] Issue count fetch failed: {exc}", file=sys.stderr)
+
     listed_repos = [r for r in owned_public if r["name"] not in TOP_MENTIONS]
 
     # Latest active non-profile repo: prefer real recent PushEvent over repo pushed_at metadata
@@ -205,24 +381,8 @@ def fetch_profile_data() -> dict:
                 if repo_short and repo_short != USERNAME:
                     latest_repo = repo_short
                     break
-    except Exception:
-        pass
-
-    # Language distribution across owned public repos (weighted by repo size)
-    lang_weights: dict[str, int] = {}
-    total_stars = 0
-    for r in owned_public:
-        total_stars += int(r.get("stargazers_count", 0))
-        lang = r.get("language")
-        if lang:
-            lang_weights[lang] = lang_weights.get(lang, 0) + max(1, int(r.get("size", 1)))
-
-    # Contributions calendar (last year)
-    contrib_html = http_get(f"https://github.com/users/{USERNAME}/contributions", accept="text/html")
-    raw_days = re.findall(r'data-date="(\d{4}-\d{2}-\d{2})"[^>]*data-level="(\d)"', contrib_html)
-    day_map = {d: int(lvl) for d, lvl in raw_days}
-    total_match = re.search(r"([\d,]+)\s+contributions\s+in\s+the\s+last\s+year", contrib_html)
-    total_contribs = total_match.group(1) if total_match else str(sum(1 for v in day_map.values() if v > 0))
+    except Exception as exc:
+        print(f"[warn] Events fetch failed: {exc}", file=sys.stderr)
 
     def fmt_range(start_iso: str | None, end_iso: str | None) -> str:
         if not start_iso or not end_iso:
@@ -268,14 +428,9 @@ def fetch_profile_data() -> dict:
             current_streak += 1
             idx -= 1
 
-    total_prs = 0
-    total_issues = 0
     external_prs: list[dict] = []
+    ext_prs_ok = False
     try:
-        pr_res = json.loads(http_get(f"https://api.github.com/search/issues?q=author:{USERNAME}+type:pr"))
-        total_prs = int(pr_res.get("total_count", 0))
-        iss_res = json.loads(http_get(f"https://api.github.com/search/issues?q=author:{USERNAME}+type:issue"))
-        total_issues = int(iss_res.get("total_count", 0))
         ext_res = json.loads(
             http_get(
                 f"https://api.github.com/search/issues"
@@ -283,15 +438,17 @@ def fetch_profile_data() -> dict:
             )
         )
         external_prs = ext_res.get("items", [])
-    except Exception:
-        pass
+        ext_prs_ok = True
+    except Exception as exc:
+        print(f"[warn] External PRs fetch failed: {exc}", file=sys.stderr)
 
     return {
-        "public_repos": int(user.get("public_repos", len(owned_public))),
+        "public_repos": public_repos,
         "total_stars": total_stars,
         "total_prs": total_prs,
         "total_issues": total_issues,
         "external_prs": external_prs,
+        "ext_prs_ok": ext_prs_ok,
         "latest_repo": latest_repo,
         "listed_repos": listed_repos,
         "lang_weights": lang_weights,
@@ -449,9 +606,14 @@ def write_stats_card(data: dict) -> None:
     lang_rows = []
     stacked_segs = []
     cur_x = float(bar_x)
+    remaining_w = float(bar_w)
     for idx, (lang, weight) in enumerate(top_langs):
         pct = (weight / total_w) * 100.0
-        seg_w = max(4.0, (weight / total_w) * bar_w)
+        if idx == len(top_langs) - 1:
+            seg_w = max(0.0, remaining_w)
+        else:
+            seg_w = min(remaining_w, max(4.0, (weight / total_w) * bar_w))
+        remaining_w -= seg_w
         col = bar_colors[idx % len(bar_colors)]
         delay = 1.85 + idx * 0.10
 
@@ -707,7 +869,7 @@ def main() -> None:
     updated = pattern.sub(replacement, readme, count=1)
 
     oss_pattern = re.compile(r"<!-- OSS_START -->.*?<!-- OSS_END -->", re.DOTALL)
-    if oss_pattern.search(updated):
+    if data.get("ext_prs_ok", True) and oss_pattern.search(updated):
         updated = oss_pattern.sub(format_oss_block(data["external_prs"]), updated, count=1)
 
     if updated != readme:

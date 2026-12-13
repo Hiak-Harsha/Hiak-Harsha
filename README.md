@@ -26,33 +26,42 @@
 <summary><code>+ more builds (click to expand)</code></summary>
 
 <!-- REPOS_START -->
-- [`Formpulse-AI`](https://github.com/Hiak-Harsha/Formpulse-AI) — `TypeScript` repository
+- [`Workspace-Navigator`](https://github.com/Hiak-Harsha/Workspace-Navigator) — Zero-dependency Python and vanilla JS desktop organizer, workspace dashboard, and duplicate auditor
+- [`opensource-pulse`](https://github.com/Hiak-Harsha/opensource-pulse) — `Python` repository
+- [`Project-Graph`](https://github.com/Hiak-Harsha/Project-Graph) — Codebase dependency and production readiness audit platform across files, APIs, and databases
+- [`Career-Graph`](https://github.com/Hiak-Harsha/Career-Graph) — Evidence-backed career identity, skill graph, and resume intelligence platform (FastAPI, Next.js)
+- [`persona-ui`](https://github.com/Hiak-Harsha/persona-ui) — Personal Design Intelligence, Preference Learning & Universal UI/UX Generation Infrastructure
 - [`gsoc-navigator-os`](https://github.com/Hiak-Harsha/gsoc-navigator-os) — GSoC Navigator OS - An Intelligent Open-Source & GSoC Preparation Platform
-- [`gitam-portal-assistant`](https://github.com/Hiak-Harsha/gitam-portal-assistant) — Terminal CLI controller, popup-killer, and customizer for GITAM GStudent Portal
-- [`Universal-Device-Manager`](https://github.com/Hiak-Harsha/Universal-Device-Manager) — `Python` repository
-- [`Start---Up-Market-Research-Analysis`](https://github.com/Hiak-Harsha/Start---Up-Market-Research-Analysis) — startup funding & market research analysis
-- [`Workspace-Navigator`](https://github.com/Hiak-Harsha/Workspace-Navigator) — multi-project workspace navigation utility
-- [`Cli-Setup`](https://github.com/Hiak-Harsha/Cli-Setup) — automated CLI environment setup tool
+- [`Sentinel-Flow-AI-Demo`](https://github.com/Hiak-Harsha/Sentinel-Flow-AI-Demo) — Real-time AI network intrusion and anomaly detection platform (FastAPI, React, Scikit-learn)
+- [`ChainSentinal`](https://github.com/Hiak-Harsha/ChainSentinal) — Air-gapped Bitcoin transaction forensics and taint-tracing platform (DuckDB, SHAP)
+- [`Fake-News-Detector`](https://github.com/Hiak-Harsha/Fake-News-Detector) — VERIDIAN evidence-based claim verification and fact-checking pipeline (FastAPI, Next.js)
+- [`Universal-Device-Manager`](https://github.com/Hiak-Harsha/Universal-Device-Manager) — UADA policy-controlled AI multi-device management platform for Windows, Linux, macOS, and Android
+- [`BharatSR`](https://github.com/Hiak-Harsha/BharatSR) — 4x Sentinel-2 multi-spectral satellite image super-resolution pipeline (PyTorch, FastAPI, Next.js)
+- [`kee-crochet-shop`](https://github.com/Hiak-Harsha/kee-crochet-shop) — Full-stack e-commerce storefront for handmade crochet goods with Razorpay checkout (FastAPI, Next.js)
+- [`Society-Vault`](https://github.com/Hiak-Harsha/Society-Vault) — Auditable financial and loan management platform (TypeScript, Prisma, Razorpay/Stripe)
+- [`Table-Tennis-Academy`](https://github.com/Hiak-Harsha/Table-Tennis-Academy) — Multi-role table tennis academy management and Zod-validated billing platform
+- [`Sahaaya`](https://github.com/Hiak-Harsha/Sahaaya) — Kotlin Android mobile application for community assistance and support
+- [`Movie-Recommendation`](https://github.com/Hiak-Harsha/Movie-Recommendation) — CineMatch hybrid movie recommendation engine with scroll-driven Next.js cinema UI and FastAPI
+- [`omnipolish`](https://github.com/Hiak-Harsha/omnipolish) — Universal AI text polisher, autocorrector, and highlighter across desktop and browser
+- [`Start---Up-Market-Research-Analysis`](https://github.com/Hiak-Harsha/Start---Up-Market-Research-Analysis) — MarketLens AI startup market research agent with 4-track Tavily search and React dashboard
 - [`win-touchpad-fix`](https://github.com/Hiak-Harsha/win-touchpad-fix) — Universal Windows I2C HID Touchpad & Code 10 Fix for Lenovo, Dell, HP, Asus, and Acer laptops
 - [`SessionVault`](https://github.com/Hiak-Harsha/SessionVault) — Full-laptop workspace & application preservation system with crash guard and zero-click startup recovery for Windows
-- [`omnipolish`](https://github.com/Hiak-Harsha/omnipolish) — Python workflow & polish utilities
-- [`Sahaaya`](https://github.com/Hiak-Harsha/Sahaaya) — Kotlin mobile application
-- [`Movie-Recommendation`](https://github.com/Hiak-Harsha/Movie-Recommendation) — movie recommendation engine in Python
-- [`Table-Tennis-Academy`](https://github.com/Hiak-Harsha/Table-Tennis-Academy) — multi-role academy management & Zod-validated billing platform
-- [`Sentinel-Flow-AI-Demo`](https://github.com/Hiak-Harsha/Sentinel-Flow-AI-Demo) — real-time AI network intrusion & anomaly detection (`Scikit-learn`, `FastAPI`)
-- [`ChainSentinal`](https://github.com/Hiak-Harsha/ChainSentinal) — air-gapped Bitcoin transaction forensics & taint-tracing platform (`DuckDB`, `SHAP`)
-- [`BharatSR`](https://github.com/Hiak-Harsha/BharatSR) — 4× Sentinel-2 satellite image super-resolution pipeline (`PyTorch`, `GDAL`)
-- [`kee-crochet-shop`](https://github.com/Hiak-Harsha/kee-crochet-shop) — full-stack e-commerce platform with Razorpay checkout
-- [`RAIL_OPT`](https://github.com/Hiak-Harsha/RAIL_OPT) — real-time railway traffic optimization & operations control center (`OR-Tools`, `Three.js`)
-- [`Fake-News-Detector`](https://github.com/Hiak-Harsha/Fake-News-Detector) — fake news classification pipeline in Python
-- [`Project-Graph`](https://github.com/Hiak-Harsha/Project-Graph) — codebase dependency audit dashboard across files, modules, APIs & databases
-- [`Career-Graph`](https://github.com/Hiak-Harsha/Career-Graph) — interactive visualization of projects, skills & credentials (`D3.js`, `FastAPI`)
-- [`Society-Vault`](https://github.com/Hiak-Harsha/Society-Vault) — auditable financial & loan management platform (`TypeScript`, `Prisma`, `Razorpay/Stripe`)
+- [`gitam-portal-assistant`](https://github.com/Hiak-Harsha/gitam-portal-assistant) — Terminal CLI controller, popup-killer, and customizer for GITAM GStudent Portal
+- [`Formpulse-AI`](https://github.com/Hiak-Harsha/Formpulse-AI) — Evidence-based gym form coach, MediaPipe pose analyzer, and double-progression PWA
+- [`Cli-Setup`](https://github.com/Hiak-Harsha/Cli-Setup) — Personal configuration, safety gate hooks, and Windows Terminal keybindings for Antigravity CLI
+- [`RAIL_OPT`](https://github.com/Hiak-Harsha/RAIL_OPT) — Real-time railway traffic optimization and operations control center (OR-Tools, Three.js)
 <!-- REPOS_END -->
 
 </details>
 
-<!-- OSS_START --><!-- OSS_END -->
+<!-- OSS_START -->
+<details>
+<summary><code>+ external open-source PRs (click to expand)</code></summary>
+
+- [`sympy/sympy`](https://github.com/sympy/sympy/pull/31704) — geometry: respect radius sign in RegularPolygon.vertices
+
+</details>
+<!-- OSS_END -->
 
 <img src="assets/header_stack.svg" alt="stack" width="760" />
 
