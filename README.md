@@ -26,15 +26,21 @@
 <summary><code>+ more builds (click to expand)</code></summary>
 
 <!-- REPOS_START -->
-- [`oss-maintainer-os`](https://github.com/Hiak-Harsha/oss-maintainer-os) — Open-Source Repository Governance, Contribution Intelligence & Engineering Analytics Platform
+- [`Formpulse-AI`](https://github.com/Hiak-Harsha/Formpulse-AI) — Evidence-based gym form coach, MediaPipe pose analyzer, and double-progression PWA
 - [`ProjectDock`](https://github.com/Hiak-Harsha/ProjectDock) — Unified developer workspace launcher and project orchestration dashboard
+- [`gsoc-navigator-os`](https://github.com/Hiak-Harsha/gsoc-navigator-os) — GSoC Navigator OS - An Intelligent Open-Source & GSoC Preparation Platform
+- [`persona-ui`](https://github.com/Hiak-Harsha/persona-ui) — Personal Design Intelligence, Preference Learning & Universal UI/UX Generation Infrastructure
+- [`opensource-pulse`](https://github.com/Hiak-Harsha/opensource-pulse) — Real-time open-source repository telemetry, contributor analytics, and release pulse tracker
+- [`oss-maintainer-os`](https://github.com/Hiak-Harsha/oss-maintainer-os) — Open-Source Repository Governance, Contribution Intelligence & Engineering Analytics Platform
+- [`Project-Graph`](https://github.com/Hiak-Harsha/Project-Graph) — Codebase dependency and production readiness audit platform across files, APIs, and databases
+- [`Workspace-Navigator`](https://github.com/Hiak-Harsha/Workspace-Navigator) — Zero-dependency Python and vanilla JS desktop organizer, workspace dashboard, and duplicate auditor
+- [`ChainSentinal`](https://github.com/Hiak-Harsha/ChainSentinal) — Air-gapped Bitcoin transaction forensics and taint-tracing platform (DuckDB, SHAP)
+- [`Start---Up-Market-Research-Analysis`](https://github.com/Hiak-Harsha/Start---Up-Market-Research-Analysis) — MarketLens AI startup market research agent with 4-track Tavily search and React dashboard
 - [`RAIL_OPT`](https://github.com/Hiak-Harsha/RAIL_OPT) — Real-time railway traffic optimization and operations control center (OR-Tools, Three.js)
 - [`Cli-Setup`](https://github.com/Hiak-Harsha/Cli-Setup) — Personal configuration, safety gate hooks, and Windows Terminal keybindings for Antigravity CLI
-- [`Formpulse-AI`](https://github.com/Hiak-Harsha/Formpulse-AI) — Evidence-based gym form coach, MediaPipe pose analyzer, and double-progression PWA
 - [`gitam-portal-assistant`](https://github.com/Hiak-Harsha/gitam-portal-assistant) — Terminal CLI controller, popup-killer, and customizer for GITAM GStudent Portal
 - [`SessionVault`](https://github.com/Hiak-Harsha/SessionVault) — Full-laptop workspace & application preservation system with crash guard and zero-click startup recovery for Windows
 - [`win-touchpad-fix`](https://github.com/Hiak-Harsha/win-touchpad-fix) — Universal Windows I2C HID Touchpad & Code 10 Fix for Lenovo, Dell, HP, Asus, and Acer laptops
-- [`Start---Up-Market-Research-Analysis`](https://github.com/Hiak-Harsha/Start---Up-Market-Research-Analysis) — MarketLens AI startup market research agent with 4-track Tavily search and React dashboard
 - [`omnipolish`](https://github.com/Hiak-Harsha/omnipolish) — Universal AI text polisher, autocorrector, and highlighter across desktop and browser
 - [`Movie-Recommendation`](https://github.com/Hiak-Harsha/Movie-Recommendation) — CineMatch hybrid movie recommendation engine with scroll-driven Next.js cinema UI and FastAPI
 - [`Sahaaya`](https://github.com/Hiak-Harsha/Sahaaya) — Kotlin Android mobile application for community assistance and support
@@ -44,14 +50,8 @@
 - [`BharatSR`](https://github.com/Hiak-Harsha/BharatSR) — 4x Sentinel-2 multi-spectral satellite image super-resolution pipeline (PyTorch, FastAPI, Next.js)
 - [`Universal-Device-Manager`](https://github.com/Hiak-Harsha/Universal-Device-Manager) — UADA policy-controlled AI multi-device management platform for Windows, Linux, macOS, and Android
 - [`Fake-News-Detector`](https://github.com/Hiak-Harsha/Fake-News-Detector) — VERIDIAN evidence-based claim verification and fact-checking pipeline (FastAPI, Next.js)
-- [`ChainSentinal`](https://github.com/Hiak-Harsha/ChainSentinal) — Air-gapped Bitcoin transaction forensics and taint-tracing platform (DuckDB, SHAP)
 - [`Sentinel-Flow-AI-Demo`](https://github.com/Hiak-Harsha/Sentinel-Flow-AI-Demo) — Real-time AI network intrusion and anomaly detection platform (FastAPI, React, Scikit-learn)
-- [`gsoc-navigator-os`](https://github.com/Hiak-Harsha/gsoc-navigator-os) — GSoC Navigator OS - An Intelligent Open-Source & GSoC Preparation Platform
-- [`opensource-pulse`](https://github.com/Hiak-Harsha/opensource-pulse) — Real-time open-source repository telemetry, contributor analytics, and release pulse tracker
 - [`Career-Graph`](https://github.com/Hiak-Harsha/Career-Graph) — Evidence-backed career identity, skill graph, and resume intelligence platform (FastAPI, Next.js)
-- [`Project-Graph`](https://github.com/Hiak-Harsha/Project-Graph) — Codebase dependency and production readiness audit platform across files, APIs, and databases
-- [`Workspace-Navigator`](https://github.com/Hiak-Harsha/Workspace-Navigator) — Zero-dependency Python and vanilla JS desktop organizer, workspace dashboard, and duplicate auditor
-- [`persona-ui`](https://github.com/Hiak-Harsha/persona-ui) — Personal Design Intelligence, Preference Learning & Universal UI/UX Generation Infrastructure
 <!-- REPOS_END -->
 
 </details>
