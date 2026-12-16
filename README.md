@@ -26,6 +26,7 @@
 <summary><code>+ more builds (click to expand)</code></summary>
 
 <!-- REPOS_START -->
+- [`Career-Graph`](https://github.com/Hiak-Harsha/Career-Graph) — Evidence-backed career identity, skill graph, and resume intelligence platform (FastAPI, Next.js)
 - [`Formpulse-AI`](https://github.com/Hiak-Harsha/Formpulse-AI) — Evidence-based gym form coach, MediaPipe pose analyzer, and double-progression PWA
 - [`ProjectDock`](https://github.com/Hiak-Harsha/ProjectDock) — Unified developer workspace launcher and project orchestration dashboard
 - [`gsoc-navigator-os`](https://github.com/Hiak-Harsha/gsoc-navigator-os) — GSoC Navigator OS - An Intelligent Open-Source & GSoC Preparation Platform
@@ -51,7 +52,6 @@
 - [`Universal-Device-Manager`](https://github.com/Hiak-Harsha/Universal-Device-Manager) — UADA policy-controlled AI multi-device management platform for Windows, Linux, macOS, and Android
 - [`Fake-News-Detector`](https://github.com/Hiak-Harsha/Fake-News-Detector) — VERIDIAN evidence-based claim verification and fact-checking pipeline (FastAPI, Next.js)
 - [`Sentinel-Flow-AI-Demo`](https://github.com/Hiak-Harsha/Sentinel-Flow-AI-Demo) — Real-time AI network intrusion and anomaly detection platform (FastAPI, React, Scikit-learn)
-- [`Career-Graph`](https://github.com/Hiak-Harsha/Career-Graph) — Evidence-backed career identity, skill graph, and resume intelligence platform (FastAPI, Next.js)
 <!-- REPOS_END -->
 
 </details>
@@ -60,6 +60,7 @@
 <details>
 <summary><code>+ external open-source PRs (click to expand)</code></summary>
 
+- [`chsrajavarma8/screenlink`](https://github.com/chsrajavarma8/screenlink/pull/11) — Fix reverse-proxy/tunnel loopback trust bypass
 - [`sympy/sympy`](https://github.com/sympy/sympy/pull/31704) — geometry: respect radius sign in RegularPolygon.vertices
 
 </details>
