@@ -26,13 +26,13 @@
 <summary><code>+ more builds (click to expand)</code></summary>
 
 <!-- REPOS_START -->
-- [`gsoc-navigator-os`](https://github.com/Hiak-Harsha/gsoc-navigator-os) — GSoC Navigator OS - An Intelligent Open-Source & GSoC Preparation Platform
-- [`persona-ui`](https://github.com/Hiak-Harsha/persona-ui) — Personal Design Intelligence, Preference Learning & Universal UI/UX Generation Infrastructure
-- [`Career-Graph`](https://github.com/Hiak-Harsha/Career-Graph) — Evidence-backed career identity, skill graph, and resume intelligence platform (FastAPI, Next.js)
-- [`Formpulse-AI`](https://github.com/Hiak-Harsha/Formpulse-AI) — Evidence-based gym form coach, MediaPipe pose analyzer, and double-progression PWA
 - [`ProjectDock`](https://github.com/Hiak-Harsha/ProjectDock) — Unified developer workspace launcher and project orchestration dashboard
+- [`persona-ui`](https://github.com/Hiak-Harsha/persona-ui) — Personal Design Intelligence, Preference Learning & Universal UI/UX Generation Infrastructure
 - [`opensource-pulse`](https://github.com/Hiak-Harsha/opensource-pulse) — Real-time open-source repository telemetry, contributor analytics, and release pulse tracker
 - [`oss-maintainer-os`](https://github.com/Hiak-Harsha/oss-maintainer-os) — Open-Source Repository Governance, Contribution Intelligence & Engineering Analytics Platform
+- [`gsoc-navigator-os`](https://github.com/Hiak-Harsha/gsoc-navigator-os) — GSoC Navigator OS - An Intelligent Open-Source & GSoC Preparation Platform
+- [`Career-Graph`](https://github.com/Hiak-Harsha/Career-Graph) — Evidence-backed career identity, skill graph, and resume intelligence platform (FastAPI, Next.js)
+- [`Formpulse-AI`](https://github.com/Hiak-Harsha/Formpulse-AI) — Evidence-based gym form coach, MediaPipe pose analyzer, and double-progression PWA
 - [`Project-Graph`](https://github.com/Hiak-Harsha/Project-Graph) — Codebase dependency and production readiness audit platform across files, APIs, and databases
 - [`Workspace-Navigator`](https://github.com/Hiak-Harsha/Workspace-Navigator) — Zero-dependency Python and vanilla JS desktop organizer, workspace dashboard, and duplicate auditor
 - [`ChainSentinal`](https://github.com/Hiak-Harsha/ChainSentinal) — Air-gapped Bitcoin transaction forensics and taint-tracing platform (DuckDB, SHAP)
@@ -60,8 +60,14 @@
 <details>
 <summary><code>+ external open-source PRs (click to expand)</code></summary>
 
-- [`chsrajavarma8/screenlink`](https://github.com/chsrajavarma8/screenlink/pull/11) — Fix reverse-proxy/tunnel loopback trust bypass
-- [`sympy/sympy`](https://github.com/sympy/sympy/pull/31704) — geometry: respect radius sign in RegularPolygon.vertices
+- [`MDAnalysis/mdanalysis`](https://github.com/MDAnalysis/mdanalysis/pull/5619) (`open`) — FIX: include filename in FHI-AIMS non-conforming line errors
+- [`chsrajavarma8/screenlink`](https://github.com/chsrajavarma8/screenlink/pull/11) (`merged`) — Fix reverse-proxy/tunnel loopback trust bypass
+- [`sympy/sympy`](https://github.com/sympy/sympy/pull/31704) (`merged`) — geometry: respect radius sign in RegularPolygon.vertices
+- [`sympy/sympy`](https://github.com/sympy/sympy/pull/31314) (`open`) — fix(functions): prevent TypeError during atan2 evaluation with NaN or complex infinity
+- [`sympy/sympy`](https://github.com/sympy/sympy/pull/31302) (`open`) — fix(stats): fix MarginalDistribution.pdf on JointDistribution and add tests
+- [`sunpy/sunpy`](https://github.com/sunpy/sunpy/pull/8926) (`open`) — Move solar_angular_radius to coordinates utils and deprecate in maputils
+- [`scikit-hep/vector`](https://github.com/scikit-hep/vector/pull/767) (`open`) — fix(typing): preserve concrete backend return types for to_Vector*D and to_*D (#642)
+- [`scikit-hep/vector`](https://github.com/scikit-hep/vector/pull/766) (`open`) — fix(numba): add TypingError fallback guards for unassigned variables in overloader methods (#512)
 
 </details>
 <!-- OSS_END -->

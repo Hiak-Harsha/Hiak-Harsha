@@ -434,10 +434,14 @@ def fetch_profile_data() -> dict:
         ext_res = json.loads(
             http_get(
                 f"https://api.github.com/search/issues"
-                f"?q=author:{USERNAME}+type:pr+is:merged+-user:{USERNAME}&sort=updated&order=desc&per_page=10"
+                f"?q=author:{USERNAME}+type:pr+-user:{USERNAME}&sort=updated&order=desc&per_page=20"
             )
         )
-        external_prs = ext_res.get("items", [])
+        raw_ext = ext_res.get("items", [])
+        external_prs = [
+            pr for pr in raw_ext
+            if pr.get("state") == "open" or (pr.get("pull_request") or {}).get("merged_at")
+        ]
         ext_prs_ok = True
     except Exception as exc:
         print(f"[warn] External PRs fetch failed: {exc}", file=sys.stderr)
@@ -806,11 +810,12 @@ def format_oss_block(external_prs: list[dict]) -> str:
     if not external_prs:
         return "<!-- OSS_START --><!-- OSS_END -->"
     items = []
-    for pr in external_prs[:8]:
+    for pr in external_prs[:12]:
         repo_name = "/".join(pr["repository_url"].split("/")[-2:])
         title = pr["title"]
         url = pr["html_url"]
-        items.append(f"- [`{repo_name}`]({url}) — {title}")
+        status = "merged" if (pr.get("pull_request") or {}).get("merged_at") else "open"
+        items.append(f"- [`{repo_name}`]({url}) (`{status}`) — {title}")
     joined = "\n".join(items)
     return (
         "<!-- OSS_START -->\n"
