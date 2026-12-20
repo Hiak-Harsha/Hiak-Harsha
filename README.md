@@ -28,13 +28,14 @@
 <summary><code>+ more builds (click to expand)</code></summary>
 
 <!-- REPOS_START -->
+- [`Hiak-Harsha.github.io`](https://github.com/Hiak-Harsha/Hiak-Harsha.github.io) — Personal engineering portfolio — auto-synced every 6h with GitHub repos, OSS PRs, and LeetCode stats
+- [`Career-Graph`](https://github.com/Hiak-Harsha/Career-Graph) — Evidence-backed career identity, skill graph, and resume intelligence platform (FastAPI, Next.js)
 - [`GeoCell-Engine`](https://github.com/Hiak-Harsha/GeoCell-Engine) — GeoCell-Engine (MNGRE) — Consent-based mobile network geolocation engine with crowd-calibrated radio mapping, physics-informed ML residual correction, and conformal uncertainty
 - [`ProjectDock`](https://github.com/Hiak-Harsha/ProjectDock) — Unified developer workspace launcher and project orchestration dashboard
 - [`persona-ui`](https://github.com/Hiak-Harsha/persona-ui) — Personal Design Intelligence, Preference Learning & Universal UI/UX Generation Infrastructure
 - [`opensource-pulse`](https://github.com/Hiak-Harsha/opensource-pulse) — Real-time open-source repository telemetry, contributor analytics, and release pulse tracker
 - [`oss-maintainer-os`](https://github.com/Hiak-Harsha/oss-maintainer-os) — Open-Source Repository Governance, Contribution Intelligence & Engineering Analytics Platform
 - [`gsoc-navigator-os`](https://github.com/Hiak-Harsha/gsoc-navigator-os) — GSoC Navigator OS - An Intelligent Open-Source & GSoC Preparation Platform
-- [`Career-Graph`](https://github.com/Hiak-Harsha/Career-Graph) — Evidence-backed career identity, skill graph, and resume intelligence platform (FastAPI, Next.js)
 - [`Formpulse-AI`](https://github.com/Hiak-Harsha/Formpulse-AI) — Evidence-based gym form coach, MediaPipe pose analyzer, and double-progression PWA
 - [`Project-Graph`](https://github.com/Hiak-Harsha/Project-Graph) — Codebase dependency and production readiness audit platform across files, APIs, and databases
 - [`Workspace-Navigator`](https://github.com/Hiak-Harsha/Workspace-Navigator) — Zero-dependency Python and vanilla JS desktop organizer, workspace dashboard, and duplicate auditor
