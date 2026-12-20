@@ -6,7 +6,9 @@
 
 <br />
 
+[![Portfolio](https://img.shields.io/badge/Portfolio-0A0A0A?style=flat-square&logo=googlechrome&logoColor=d97706&labelColor=282828)](https://hiak-harsha.github.io)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A0A0A?style=flat-square&logo=linkedin&logoColor=EEEEEE&labelColor=282828)](https://www.linkedin.com/in/harsha-sri-vardhan-lalam-9705a52a0)
+[![LeetCode](https://img.shields.io/badge/LeetCode-0A0A0A?style=flat-square&logo=leetcode&logoColor=d97706&labelColor=282828)](https://leetcode.com/u/HIAK_HARSHA/)
 [![Email](https://img.shields.io/badge/harshasrivardhan.lalam%40gmail.com-0A0A0A?style=flat-square&logo=gmail&logoColor=d97706&labelColor=282828)](mailto:harshasrivardhan.lalam@gmail.com)
 [![GitHub](https://img.shields.io/badge/GitHub-Hiak--Harsha-0A0A0A?style=flat-square&logo=github&logoColor=EEEEEE&labelColor=282828)](https://github.com/Hiak-Harsha)
 
