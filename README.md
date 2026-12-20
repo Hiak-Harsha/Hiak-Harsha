@@ -26,6 +26,7 @@
 <summary><code>+ more builds (click to expand)</code></summary>
 
 <!-- REPOS_START -->
+- [`GeoCell-Engine`](https://github.com/Hiak-Harsha/GeoCell-Engine) — GeoCell-Engine (MNGRE) — Consent-based mobile network geolocation engine with crowd-calibrated radio mapping, physics-informed ML residual correction, and conformal uncertainty
 - [`ProjectDock`](https://github.com/Hiak-Harsha/ProjectDock) — Unified developer workspace launcher and project orchestration dashboard
 - [`persona-ui`](https://github.com/Hiak-Harsha/persona-ui) — Personal Design Intelligence, Preference Learning & Universal UI/UX Generation Infrastructure
 - [`opensource-pulse`](https://github.com/Hiak-Harsha/opensource-pulse) — Real-time open-source repository telemetry, contributor analytics, and release pulse tracker
