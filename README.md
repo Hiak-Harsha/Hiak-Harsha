@@ -29,6 +29,7 @@
 
 <!-- REPOS_START -->
 - [`Hiak-Harsha.github.io`](https://github.com/Hiak-Harsha/Hiak-Harsha.github.io) — Personal engineering portfolio — auto-synced every 6h with GitHub repos, OSS PRs, and LeetCode stats
+- [`proxybench`](https://github.com/Hiak-Harsha/proxybench) — A safe local-first workbench where AI plans computer work and deterministic workers execute and verify every result.
 - [`gsoc-navigator-os`](https://github.com/Hiak-Harsha/gsoc-navigator-os) — GSoC Navigator OS - An Intelligent Open-Source & GSoC Preparation Platform
 - [`kee-crochet-shop`](https://github.com/Hiak-Harsha/kee-crochet-shop) — Full-stack e-commerce storefront for handmade crochet goods with Razorpay checkout (FastAPI, Next.js)
 - [`Formpulse-AI`](https://github.com/Hiak-Harsha/Formpulse-AI) — Evidence-based gym form coach, MediaPipe pose analyzer, and double-progression PWA
