@@ -29,6 +29,7 @@
 
 <!-- REPOS_START -->
 - [`Hiak-Harsha.github.io`](https://github.com/Hiak-Harsha/Hiak-Harsha.github.io) — Personal engineering portfolio — auto-synced every 6h with GitHub repos, OSS PRs, and LeetCode stats
+- [`Live-Video-Streaming`](https://github.com/Hiak-Harsha/Live-Video-Streaming) — Live Video Streaming & 5x5 ArUco Answer Recognition (Task 1 & Task 2)
 - [`kee-crochet-shop`](https://github.com/Hiak-Harsha/kee-crochet-shop) — Full-stack e-commerce storefront for handmade crochet goods with Razorpay checkout (FastAPI, Next.js)
 - [`proxybench`](https://github.com/Hiak-Harsha/proxybench) — A safe local-first workbench where AI plans computer work and deterministic workers execute and verify every result.
 - [`gsoc-navigator-os`](https://github.com/Hiak-Harsha/gsoc-navigator-os) — GSoC Navigator OS - An Intelligent Open-Source & GSoC Preparation Platform
